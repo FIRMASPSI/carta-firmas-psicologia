@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adhesión Institucional — Facultad de Psicología (UCSF)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --paper: #ffffff;
+      --ink: #1b1e23;
+      --muted: #5c6370;
+      --accent: #1d3557;
+      --accent-soft: #eef3f8;
+      --border: #d8d4ca;
+      --danger: #9b2226;
+      --ok: #1b6b4a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--accent);
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    button:hover { background: #f7f6f2; }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover { opacity: 0.92; }
+
+    button.danger {
+      color: var(--danger);
+      border-color: #e2b8ba;
+      background: #fff8f8;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 24px auto;
+      padding: 0 16px 48px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    .sheet {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 28px rgba(27, 30, 35, 0.06);
+      font-family: "Merriweather", Georgia, serif;
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 24px 20px; }
+    }
+
+    .letter-header p { margin: 0 0 4px; }
+    .sd { margin-top: 12px !important; font-weight: 700; }
+    .asunto {
+      margin: 18px 0;
+      padding: 10px 14px;
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      font-family: "Inter", sans-serif;
+      font-size: 0.92rem;
+    }
+
+    .sheet h2 {
+      font-family: "Inter", sans-serif;
+      font-size: 1.05rem;
+      color: var(--accent);
+      margin: 24px 0 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 4px;
+    }
+
+    .sheet ul, .sheet ol {
+      padding-left: 22px;
+      margin: 10px 0 16px;
+    }
+
+    .sheet li { margin-bottom: 8px; }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 8px 28px rgba(27, 30, 35, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.08rem;
+      color: var(--accent);
+    }
+
+    .hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: #fff;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+
+    .sig-box {
+      border: 1.5px dashed #9aa3b2;
+      border-radius: 10px;
+      background: #fcfcfb;
+      overflow: hidden;
+    }
+
+    canvas#sigCanvas {
+      display: block;
+      width: 100%;
+      height: 150px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: #f5f4f0;
+      border-top: 1px solid #e3e0d8;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sig-bar button {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .status-msg.ok {
+      display: block;
+      background: #eaf7f0;
+      color: var(--ok);
+      border: 1px solid #b7e4cc;
+    }
+
+    .status-msg.err {
+      display: block;
+      background: #fdf0f0;
+      color: var(--danger);
+      border: 1px solid #f1c2c4;
+    }
+
+    .adherents-list {
+      max-height: 360px;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+    }
+
+    .adherent-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px;
+      border-bottom: 1px solid #efede7;
+      font-size: 0.86rem;
+    }
+
+    .adherent-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .sig-thumb {
+      height: 36px;
+      max-width: 95px;
+      object-fit: contain;
+      border: 1px solid #e5e2da;
+      border-radius: 4px;
+      background: #fff;
+      padding: 2px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 28, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 720px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .print-only { display: none; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 16mm; }
+      body { background: #fff; color: #000; font-size: 11pt; }
+      .topbar, .right-col, .no-print, .modal-backdrop { display: none !important; }
+      .container { display: block; max-width: none; margin: 0; padding: 0; }
+      .sheet {
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+      .print-only { display: block; }
+      .anexo { page-break-before: always; margin-top: 12px; }
+      .anexo h2 {
+        font-family: "Inter", sans-serif;
+        font-size: 13pt;
+        margin-bottom: 10px;
+      }
+      table.anexo-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-family: "Inter", sans-serif;
+        font-size: 9.5pt;
+      }
+      table.anexo-table th, table.anexo-table td {
+        border: 1px solid #444;
+        padding: 6px 8px;
+        text-align: left;
+        vertical-align: middle;
+      }
+      table.anexo-table img {
+        max-height: 42px;
+        max-width: 120px;
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <span>Facultad de Psicología · UCSF</span>
+      <span class="badge" id="countBadge">0 firmas</span>
+      <span class="badge" id="syncBadge">Conectando...</span>
+    </div>
+    <div class="actions">
+      <button type="button" onclick="openOrganizer()">Organizador</button>
+      <button type="button" class="primary" onclick="exportPdf()">Exportar Documento y Firmas a PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="sheet" id="letterSheet">
+      <div class="letter-header">
+        <p><strong>A la Sra. Decana de la Facultad de Psicología</strong></p>
+        <p><strong>Mg. Ana Luisa Natta</strong></p>
+        <p><strong>Universidad Católica de Santa Fe</strong></p>
+        <p class="sd">S / D</p>
+      </div>
+
+      <div class="asunto">
+        <strong>Asunto:</strong> Solicitud de intervención institucional respecto de las prácticas de enseñanza y evaluación en las asignaturas del Área de Investigación
+      </div>
+
+      <p>De nuestra mayor consideración:</p>
+
+      <p>Quienes suscribimos la presente, estudiantes y exestudiantes de la carrera de Licenciatura en Psicología de la Facultad de Psicología de la Universidad Católica de Santa Fe, nos dirigimos a usted con el mayor respeto y por los canales institucionales correspondientes a fin de manifestar nuestra profunda preocupación respecto del desarrollo de las asignaturas correspondientes al Área de Investigación y solicitar formalmente la intervención de las autoridades académicas frente a una problemática que entendemos reviste carácter estructural y que viene afectando, desde hace varios años, a numerosas cohortes de estudiantes.</p>
+
+      <p>Esta presentación no persigue desacreditar a una docente en particular ni cuestionar la autonomía académica que toda institución universitaria debe preservar. Del mismo modo, no pretende solicitar una disminución del nivel de exigencia propio de una carrera universitaria ni obtener tratamientos diferenciales para quienes suscribimos este escrito. Muy por el contrario, creemos que la excelencia académica exige rigor, compromiso y altos estándares formativos.</p>
+
+      <p>Sin embargo, entendemos que la excelencia no puede medirse exclusivamente por el grado de dificultad de una asignatura, por el porcentaje de desaprobados o por el nivel de exigencia impuesto al estudiante. La verdadera excelencia universitaria exige que la exigencia académica vaya acompañada de procesos de enseñanza sólidos, criterios de evaluación claros, modalidades pedagógicas consistentes, comunicación efectiva y un compromiso permanente con el aprendizaje de los estudiantes.</p>
+
+      <p>Es precisamente porque creemos en esos principios que consideramos necesario poner en conocimiento de las autoridades una serie de situaciones que, lejos de constituir hechos aislados, se repiten sistemáticamente a lo largo de los años y han generado un creciente malestar entre estudiantes de distintas cohortes.</p>
+
+      <p>Resulta importante destacar que quienes firmamos esta nota pertenecemos a diferentes años de cursado y que muchas de las situaciones aquí descriptas son compartidas por estudiantes que cursaron estas materias en distintos momentos de la carrera. Esto permite afirmar que no nos encontramos frente a un conflicto circunstancial entre un grupo particular de estudiantes y una docente, sino frente a una modalidad de enseñanza y evaluación que, según nuestra experiencia, se ha sostenido en el tiempo y cuyos efectos se reproducen de manera constante.</p>
+
+      <h2>I. Situaciones que motivan esta presentación</h2>
+      <p>Entre las principales situaciones que observamos de manera reiterada, podemos mencionar:</p>
+      <ul>
+        <li>Evaluaciones cuyos contenidos no guardan correspondencia con lo informado previamente durante el cursado o con la organización prevista de la materia. Como ejemplo concreto, en una oportunidad un segundo examen parcial incluyó contenidos correspondientes al primer parcial sin que ello hubiera sido comunicado oportunamente.</li>
+        <li>Consignas de evaluación que presentan redacciones ambiguas, incompletas o susceptibles de múltiples interpretaciones, dificultando que el estudiante pueda demostrar adecuadamente los conocimientos adquiridos.</li>
+        <li>Instancias de revisión de exámenes —especialmente en evaluaciones de opción múltiple— en las cuales, aun cuando el razonamiento desarrollado por el estudiante es reconocido por la propia docente como lógico o correctamente fundamentado, la respuesta continúa siendo considerada incorrecta sin una explicación académica suficiente acerca del criterio aplicado.</li>
+        <li>Evaluaciones que exigen modalidades de razonamiento, profundidad conceptual o procedimientos que no han sido trabajados durante el desarrollo de las clases ni acompañados mediante instancias pedagógicas suficientes.</li>
+        <li>Falta de criterios uniformes y previsibles respecto de las condiciones necesarias para alcanzar la regularidad en asignaturas que incluyen trabajos prácticos, generando incertidumbre respecto de los requisitos efectivamente exigidos.</li>
+        <li>Dificultades reiteradas para establecer canales adecuados de comunicación académica, debido a la falta de respuesta a consultas realizadas por correo electrónico o a la imposición de restricciones durante las clases para efectuar preguntas o solicitar aclaraciones sobre los contenidos.</li>
+        <li>Una percepción generalizada de que el nivel de exigencia requerido supera ampliamente el acompañamiento pedagógico efectivamente brindado durante el cursado, produciendo una brecha significativa entre aquello que se espera del estudiante y las herramientas que se le proporcionan para alcanzar dichos objetivos.</li>
+      </ul>
+      <p>Cada una de estas situaciones, considerada de manera aislada, podría interpretarse como una dificultad propia de cualquier proceso educativo. No obstante, su reiteración sistemática a lo largo de distintas cohortes nos lleva a entender que existe un problema que trasciende experiencias individuales y que merece una revisión institucional.</p>
+
+      <h2>II. Consecuencias académicas observables</h2>
+      <p>Las consecuencias de estas prácticas resultan fácilmente observables dentro de la comunidad estudiantil.</p>
+      <p>Año tras año, un número considerable de estudiantes pierde la regularidad, debe recursar asignaturas del Área de Investigación o necesita rendir reiteradamente los exámenes para lograr su aprobación.</p>
+      <p>Existen incluso casos conocidos por gran parte de la comunidad estudiantil de personas que han debido presentarse siete u ocho veces a una misma materia antes de lograr aprobarla.</p>
+      <p>No mencionamos estos casos como una apelación meramente cuantitativa ni como un argumento destinado a sostener que una materia debería aprobarse con mayor facilidad. Somos plenamente conscientes de que existen asignaturas naturalmente complejas y que el fracaso académico puede responder a múltiples causas.</p>
+      <p>Sin embargo, cuando una misma situación se reproduce durante años, afecta a diferentes cohortes y presenta características significativamente distintas de las observadas en el resto del plan de estudios, entendemos que la institución tiene la responsabilidad de preguntarse si las dificultades responden exclusivamente al desempeño estudiantil o si también resulta necesario revisar las modalidades de enseñanza y evaluación implementadas.</p>
+      <p>Nuestra preocupación no radica únicamente en los índices de aprobación o desaprobación, sino en la naturaleza de las dificultades observadas.</p>
+      <p>La complejidad para alcanzar la regularidad y aprobar las asignaturas del Área de Investigación resulta, según nuestra experiencia, marcadamente desproporcionada respecto de la observada en otras materias igualmente exigentes de la carrera. No consideramos que ello pueda explicarse exclusivamente por la dificultad intrínseca de los contenidos ni por la naturaleza cuantitativa de algunas asignaturas.</p>
+
+      <h2>III. La concentración del Área de Investigación</h2>
+      <p>Existe otro aspecto que consideramos especialmente preocupante y que entendemos merece una reflexión institucional.</p>
+      <p>La totalidad —o prácticamente la totalidad— de las asignaturas correspondientes al Área de Investigación se encuentran concentradas bajo la responsabilidad de una misma docente.</p>
+      <p>Entendemos que esta organización académica incrementa considerablemente el impacto que pueden tener las decisiones pedagógicas, las modalidades de evaluación y los criterios de enseñanza sobre la trayectoria académica de los estudiantes.</p>
+      <p>Cuando un único equipo docente concentra todo un trayecto formativo, las dificultades que puedan presentarse dejan de afectar únicamente una materia específica y pasan a repercutir sobre un área completa de formación.</p>
+      <p>Ello reduce las posibilidades de contraste entre diferentes metodologías, limita la diversidad pedagógica propia de la formación universitaria y amplifica las consecuencias que determinadas prácticas docentes pueden tener sobre generaciones enteras de estudiantes.</p>
+      <p>No afirmamos que esta organización sea, por sí misma, incorrecta. Sin embargo, consideramos que hace aún más necesaria la existencia de mecanismos institucionales de seguimiento, supervisión y evaluación permanente de las prácticas pedagógicas implementadas.</p>
+
+      <h2>IV. La función docente y el sentido de la enseñanza universitaria</h2>
+      <p>Entendemos que la universidad tiene la responsabilidad de formar profesionales competentes mediante procesos educativos exigentes y de calidad.</p>
+      <p>Precisamente por ello, creemos que la excelencia académica no puede reducirse únicamente a la trayectoria profesional, los títulos obtenidos, la producción científica o los antecedentes de investigación de quienes ejercen la docencia.</p>
+      <p>Todos esos méritos constituyen un enorme valor para cualquier institución universitaria.</p>
+      <p>Sin embargo, dichos antecedentes encuentran su verdadera finalidad cuando logran traducirse en prácticas pedagógicas capaces de enseñar, orientar, acompañar y favorecer aprendizajes significativos.</p>
+      <p>Desde nuestra perspectiva, la función docente universitaria no consiste en disminuir la exigencia ni en adoptar posiciones complacientes frente al estudiantado.</p>
+      <p>Tampoco consiste exclusivamente en evaluar.</p>
+      <p>La función docente implica enseñar.</p>
+      <p>Implica transmitir conocimientos conceptuales, desarrollar habilidades procedimentales, construir pensamiento crítico, ofrecer instancias de retroalimentación, generar espacios para la formulación de preguntas y acompañar los procesos de aprendizaje.</p>
+      <p>Consideramos que el conocimiento disciplinar y la capacidad de investigación, por sí solos, no agotan el ejercicio de la docencia universitaria.</p>
+      <p>Necesitamos docentes que, además de saber, puedan enseñar aquello que saben.</p>
+
+      <h2>V. Una reflexión sobre la proporcionalidad</h2>
+      <p>Deseamos expresar también una inquietud que es compartida por numerosos estudiantes y que entendemos merece ser considerada con apertura.</p>
+      <p>Reconocemos plenamente la importancia de la investigación científica dentro de la formación universitaria y valoramos que todo psicólogo cuente con herramientas metodológicas que le permitan comprender críticamente la producción del conocimiento.</p>
+      <p>Sin embargo, muchos estudiantes percibimos que el nivel de esfuerzo, estrés, tiempo invertido y desgaste emocional que demanda atravesar las asignaturas del Área de Investigación resulta extraordinariamente elevado en comparación con el lugar que dichas competencias ocupan posteriormente en el ejercicio profesional de una parte significativa de los egresados.</p>
+      <p>No afirmamos que estas materias deban perder relevancia ni proponemos disminuir su calidad.</p>
+      <p>Lo que nos preguntamos es si la intensidad de las exigencias actualmente planteadas guarda una razonable proporcionalidad con los objetivos formativos perseguidos.</p>
+      <p>Creemos que esta reflexión resulta legítima y que no implica desconocer el valor de la investigación, sino promover una formación equilibrada entre el rigor científico y la realidad profesional de los futuros psicólogos.</p>
+
+      <h2>VI. Fundamentos institucionales y normativos</h2>
+      <p>Las situaciones descriptas nos preocupan porque, a nuestro entender, podrían resultar incompatibles con principios que rigen la educación superior.</p>
+      <p>El artículo 14 de la Constitución Nacional reconoce el derecho de todos los habitantes a enseñar y aprender. Este último supone que los procesos educativos deben orientarse efectivamente al aprendizaje y no limitarse exclusivamente a la acreditación de conocimientos.</p>
+      <p>Asimismo, el artículo 16 de la Constitución Nacional consagra el principio de igualdad, principio que entendemos exige que todos los estudiantes sean evaluados mediante criterios claros, previsibles, uniformes y aplicados con objetividad.</p>
+      <p>Por su parte, la Ley de Educación Superior Nº 24.521 establece en su artículo 12 que los docentes universitarios deben cumplir responsablemente con su función docente, de investigación y de servicio.</p>
+      <p>Consideramos especialmente relevante que la propia ley diferencie expresamente la función docente de la función investigativa, recordándonos que ambas poseen finalidades complementarias pero no equivalentes.</p>
+      <p>Asimismo, el artículo 13 de la misma ley reconoce derechos de los estudiantes vinculados con la participación en la vida institucional, el acceso a información y el adecuado desarrollo de su trayectoria académica.</p>
+      <p>Entendemos también que las prácticas educativas deben respetar principios ampliamente reconocidos por el derecho administrativo, tales como la razonabilidad, la transparencia, la previsibilidad, la objetividad y la buena administración.</p>
+      <p>El principio de razonabilidad exige una adecuada proporción entre los objetivos perseguidos, las estrategias de enseñanza implementadas, las modalidades de evaluación utilizadas y las consecuencias académicas derivadas de ellas.</p>
+      <p>Cuando durante años una misma área curricular presenta reiteradamente elevados niveles de recursado, pérdida de regularidad y múltiples intentos de aprobación por parte de estudiantes pertenecientes a distintas cohortes, entendemos que resulta razonable que la institución examine no sólo el desempeño estudiantil sino también las prácticas pedagógicas que forman parte del proceso educativo.</p>
+      <p>Asimismo, el artículo 13 del Pacto Internacional de Derechos Económicos, Sociales y Culturales —instrumento con jerarquía constitucional— establece que la educación debe orientarse al pleno desarrollo de la persona y ser impartida mediante procesos de calidad, aceptabilidad y accesibilidad.</p>
+      <p>Del mismo modo, la Declaración Mundial sobre la Educación Superior de UNESCO destaca la necesidad de promover métodos pedagógicos adecuados, procesos permanentes de mejora y evaluación continua de las prácticas docentes.</p>
+      <p>No afirmamos que exista un incumplimiento jurídico ya declarado respecto de estas normas.</p>
+      <p>Sí entendemos que las situaciones aquí descriptas ameritan una reflexión institucional a la luz de estos principios.</p>
+
+      <h2>VII. Solicitud</h2>
+      <p>Por todo lo expuesto, solicitamos respetuosamente:</p>
+      <ol>
+        <li>Que las autoridades académicas intervengan institucionalmente analizando las prácticas de enseñanza y evaluación implementadas en las asignaturas del Área de Investigación.</li>
+        <li>Que se revisen las bases pedagógicas sobre las cuales se fundan determinadas decisiones académicas y evaluativas.</li>
+        <li>Que se implementen mecanismos institucionales de seguimiento y evaluación de las prácticas docentes cuando existan indicadores persistentes que justifiquen su revisión.</li>
+        <li>Que se promuevan instancias formales de diálogo con estudiantes de distintas cohortes, permitiendo escuchar a quienes transitan cotidianamente estas asignaturas.</li>
+        <li>Que se evalúe la conveniencia de mantener la concentración de todo el trayecto de Investigación bajo la responsabilidad de una única docente o equipo docente.</li>
+        <li>Que las conclusiones y medidas adoptadas sean comunicadas institucionalmente a la comunidad estudiantil, en la medida compatible con la normativa aplicable, a fin de garantizar transparencia y fortalecer la confianza en los mecanismos internos de mejora académica.</li>
+      </ol>
+
+      <p>Nuestro objetivo no es promover un conflicto personal ni cuestionar trayectorias profesionales individuales.</p>
+      <p>Nuestra intención es contribuir a una mejora institucional que beneficie a las generaciones presentes y futuras de estudiantes.</p>
+      <p>Confiamos en que una universidad comprometida con la excelencia entiende que la calidad académica no sólo debe medirse por la producción científica de sus docentes o por el nivel de exigencia de sus asignaturas, sino también por su capacidad para enseñar, acompañar, evaluar con justicia y revisar críticamente sus propias prácticas cuando la experiencia sostenida de la comunidad educativa así lo amerita.</p>
+      <p>Esperamos que esta presentación sea recibida con la seriedad, imparcialidad y compromiso institucional que la situación requiere, quedando a disposición para aportar ejemplos concretos, documentación, testimonios y participar de las instancias de diálogo que las autoridades consideren pertinentes.</p>
+      <p>Sin otro particular, saludamos a Ud. muy atentamente.</p>
+
+      <section class="print-only anexo" id="anexoPrint">
+        <h2>Anexo I — Nómina de adherentes y firmas</h2>
+        <table class="anexo-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Apellido y Nombre</th>
+              <th>DNI</th>
+              <th>Matrícula / Legajo</th>
+              <th>Año / Condición</th>
+              <th>Firma</th>
+            </tr>
+          </thead>
+          <tbody id="anexoBody"></tbody>
+        </table>
+      </section>
+    </article>
+
+    <aside class="right-col">
+      <div class="card">
+        <h3>Adherir y firmar la carta</h3>
+        <p class="hint">Completá tus datos y firmá en el recuadro (con el dedo en el celular o con el mouse).</p>
+
+        <form id="signForm" onsubmit="handleSubmit(event)">
+          <div class="field">
+            <label for="fullName">Apellido y Nombre *</label>
+            <input id="fullName" type="text" required placeholder="Ej. Pérez, Lucía María" />
+          </div>
+
+          <div class="field">
+            <label for="dni">D.N.I. *</label>
+            <input id="dni" type="text" inputmode="numeric" required placeholder="Sin puntos, ej. 41234567" />
+          </div>
+
+          <div class="field">
+            <label for="matricula">N° de Matrícula / Legajo *</label>
+            <input id="matricula" type="text" required placeholder="Ej. PSI-2022-045" />
+          </div>
+
+          <div class="field">
+            <label for="cohort">Año de cursado / Condición *</label>
+            <select id="cohort" required>
+              <option value="">Seleccioná una opción</option>
+              <option value="1.º año">1.º año</option>
+              <option value="2.º año">2.º año</option>
+              <option value="3.º año">3.º año</option>
+              <option value="4.º año">4.º año</option>
+              <option value="5.º año">5.º año</option>
+              <option value="Egresado / Exestudiante">Egresado / Exestudiante</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Firma manuscrita *</label>
+            <div class="sig-box">
+              <canvas id="sigCanvas"></canvas>
+              <div class="sig-bar">
+                <span>Firmá dentro del recuadro</span>
+                <button type="button" onclick="clearCanvas()">Borrar firma</button>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="primary" style="width: 100%;" id="submitBtn">Registrar Firma y Adhesión</button>
+          <div id="statusMsg" class="status-msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Adhesiones registradas (<span id="listCount">0</span>)</h3>
+        <p class="hint">Se actualizan en tiempo real en la base compartida.</p>
+        <div class="adherents-list" id="adherentsList"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="organizerModal">
+    <div class="modal">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="margin: 0;">Panel de Organizador</h3>
+        <button type="button" onclick="closeOrganizer()">Cerrar</button>
+      </div>
+
+      <div id="authSection">
+        <p class="hint">Ingresá la clave del organizador para administrar las firmas y descargar respaldos.</p>
+        <div class="field">
+          <label for="adminPass">Clave de acceso</label>
+          <input id="adminPass" type="password" placeholder="Clave" />
+        </div>
+        <button type="button" class="primary" onclick="unlockOrganizer()">Ingresar</button>
+      </div>
+
+      <div id="adminControls" style="display: none;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px;">
+          <button type="button" class="primary" onclick="closeOrganizer(); exportPdf();">Exportar Documento y Firmas a PDF</button>
+          <button type="button" onclick="exportCsv()">Exportar CSV</button>
+        </div>
+
+        <h4 style="margin: 0 0 8px;">Listado completo para administración</h4>
+        <div id="adminList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, deleteDoc, doc, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBtOY282E1Z-Pl910kLTtBkKUZucNM_8-w",
+      authDomain: "firmas-psicologia-ucsf.firebaseapp.com",
+      projectId: "firmas-psicologia-ucsf",
+      storageBucket: "firmas-psicologia-ucsf.firebasestorage.app",
+      messagingSenderId: "1027274048794",
+      appId: "1:1027274048794:web:595b413126cc768389d8a3"
+    };
+
+    const COLLECTION_NAME = "firmas_carta_ucsf";
+    const ADMIN_PASS = "admin2026";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let signatures = [];
+    let isAdminUnlocked = false;
+
+    const canvas = document.getElementById("sigCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+    let hasDrawn = false;
+
+    function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      const prevImage = hasDrawn ? canvas.toDataURL() : null;
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = "#111827";
+      if (prevImage) {
+        const img = new Image();
+        img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = prevImage;
+      }
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      drawing = true;
+      const { x, y } = getPos(e);
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+    }
+
+    function moveDraw(e) {
+      if (!drawing) return;
+      e.preventDefault();
+      const { x, y } = getPos(e);
+      ctx.lineTo(x, y);
+      ctx.stroke();
+      hasDrawn = true;
+    }
+
+    function endDraw() {
+      drawing = false;
+    }
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    window.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw, { passive: false });
+    canvas.addEventListener("touchmove", moveDraw, { passive: false });
+    window.addEventListener("touchend", endDraw);
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    window.clearCanvas = function () {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasDrawn = false;
+    };
+
+    function showStatus(type, text) {
+      const el = document.getElementById("statusMsg");
+      el.className = `status-msg ${type}`;
+      el.textContent = text;
+    }
+
+    function normalizeDni(val) {
+      return (val || "").replace(/\D+/g, "").trim();
+    }
+
+    function normalizeMat(val) {
+      return (val || "").replace(/\s+/g, "").toUpperCase().trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      document.getElementById("countBadge").textContent = `${signatures.length} ${signatures.length === 1 ? "firma" : "firmas"}`;
+      document.getElementById("listCount").textContent = signatures.length;
+
+      const listEl = document.getElementById("adherentsList");
+      if (!signatures.length) {
+        listEl.innerHTML = `<p class="hint" style="padding: 12px 4px;">Aún no hay adhesiones registradas.</p>`;
+      } else {
+        listEl.innerHTML = signatures.map((s, idx) => `
+          <div class="adherent-item">
+            <div>
+              <div><strong>#${idx + 1} · ${escapeHtml(s.fullName)}</strong></div>
+              <div class="adherent-sub">${escapeHtml(s.cohort || "")} · Mat. ${escapeHtml(s.matricula)}</div>
+            </div>
+            ${s.signatureData ? `<img class="sig-thumb" src="${s.signatureData}" alt="Firma" />` : ""}
+          </div>
+        `).join("");
+      }
+
+      const anexoBody = document.getElementById("anexoBody");
+      anexoBody.innerHTML = signatures.map((s, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${escapeHtml(s.fullName)}</td>
+          <td>${escapeHtml(s.dni)}</td>
+          <td>${escapeHtml(s.matricula)}</td>
+          <td>${escapeHtml(s.cohort || "")}</td>
+          <td>${s.signatureData ? `<img src="${s.signatureData}" alt="Firma de ${escapeHtml(s.fullName)}" />` : ""}</td>
+        </tr>
+      `).join("");
+
+      if (isAdminUnlocked) {
+        renderAdminList();
+      }
+    }
+
+    function renderAdminList() {
+      const adminEl = document.getElementById("adminList");
+      if (!signatures.length) {
+        adminEl.innerHTML = `<p class="hint">Sin registros.</p>`;
+        return;
+      }
+      adminEl.innerHTML = signatures.map((s, idx) => `
+        <div class="adherent-item">
+          <div>
+            <div><strong>#${idx + 1} · ${escapeHtml(s.fullName)}</strong></div>
+            <div class="adherent-sub">DNI: ${escapeHtml(s.dni)} · Matrícula: ${escapeHtml(s.matricula)} · ${escapeHtml(s.cohort || "")}</div>
+          </div>
+          <button type="button" class="danger" onclick="deleteSignature('${s.id}')">Eliminar</button>
+        </div>
+      `).join("");
+    }
+
+    window.deleteSignature = async function (id) {
+      if (!isAdminUnlocked) return;
+      if (!confirm("¿Eliminar este registro de adhesión?")) return;
+      try {
+        await deleteDoc(doc(db, COLLECTION_NAME, id));
+      } catch (err) {
+        alert("Error al eliminar: " + err.message);
+      }
+    };
+
+    window.handleSubmit = async function (e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitBtn");
+      const fullName = document.getElementById("fullName").value.trim();
+      const dniClean = normalizeDni(document.getElementById("dni").value);
+      const matClean = normalizeMat(document.getElementById("matricula").value);
+      const cohort = document.getElementById("cohort").value;
+
+      if (!fullName || dniClean.length < 7 || !matClean || !cohort) {
+        showStatus("err", "Completá Apellido y Nombre, un DNI válido, Matrícula y Año/Condición.");
+        return;
+      }
+
+      if (!hasDrawn) {
+        showStatus("err", "Por favor realizá tu firma en el recuadro antes de registrar.");
+        return;
+      }
+
+      const duplicate = signatures.some(
+        (s) => normalizeDni(s.dni) === dniClean || normalizeMat(s.matricula) === matClean
+      );
+      if (duplicate) {
+        showStatus("err", "Ya figura una adhesión registrada con ese DNI o número de matrícula.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Guardando...";
+
+      try {
+        const signatureData = canvas.toDataURL("image/png");
+        await addDoc(collection(db, COLLECTION_NAME), {
+          fullName,
+          dni: dniClean,
+          matricula: matClean,
+          cohort,
+          signatureData,
+          createdAtIso: new Date().toISOString(),
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("signForm").reset();
+        clearCanvas();
+        showStatus("ok", "Tu adhesión y firma quedaron registradas correctamente.");
+      } catch (err) {
+        showStatus("err", "No se pudo guardar la firma: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Registrar Firma y Adhesión";
+      }
+    };
+
+    window.openOrganizer = function () {
+      document.getElementById("organizerModal").classList.add("open");
+    };
+
+    window.closeOrganizer = function () {
+      document.getElementById("organizerModal").classList.remove("open");
+    };
+
+    window.unlockOrganizer = function () {
+      const pass = document.getElementById("adminPass").value;
+      if (pass === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        document.getElementById("authSection").style.display = "none";
+        document.getElementById("adminControls").style.display = "block";
+        renderAdminList();
+      } else {
+        alert("Clave incorrecta.");
+      }
+    };
+
+    window.exportPdf = function () {
+      renderAll();
+      window.print();
+    };
+
+    window.exportCsv = function () {
+      const headers = ["Orden", "Apellido y Nombre", "DNI", "Matricula", "Ano / Condicion", "Fecha Registro"];
+      const rows = signatures.map((s, i) => [
+        i + 1,
+        s.fullName,
+        s.dni,
+        s.matricula,
+        s.cohort || "",
+        s.createdAtIso || ""
+      ]);
+      const csvContent = [headers, ...rows]
+        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(";"))
+        .join("\n");
+      const blob = new Blob(["\uFEFF" + csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "adhesiones_carta_psicologia_ucsf.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    const syncBadge = document.getElementById("syncBadge");
+
+    function startRealtimeListener() {
+      const q = query(collection(db, COLLECTION_NAME), orderBy("createdAtIso", "asc"));
+      onSnapshot(
+        q,
+        (snap) => {
+          signatures = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          syncBadge.textContent = "En línea";
+          renderAll();
+        },
+        (err) => {
+          syncBadge.textContent = "Revisar reglas";
+          console.error(err);
+        }
+      );
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        startRealtimeListener();
+      } else {
+        signInAnonymously(auth).catch((err) => {
+          syncBadge.textContent = "Sin auth anónima";
+          console.error(err);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
